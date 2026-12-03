@@ -82,4 +82,6 @@ The standalone Windows build is available from the project's https://github.com/
 
 - Unity version: 6000.6.0f1
 - Target platform: Windows 64-bit 
-- Release asset: https://github.com/XamkGamelab/fed-26s-vovenko-julia/releases/tag/v0.1.0 
+- Release asset: https://github.com/XamkGamelab/fed-26s-vovenko-julia/releases/tag/v0.1.0
+
+- For AI assistance used during development, see [LLM Usage Record](llm-usage.md)
