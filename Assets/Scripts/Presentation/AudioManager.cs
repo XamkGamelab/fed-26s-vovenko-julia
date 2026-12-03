@@ -17,7 +17,8 @@ public class AudioManager : MonoBehaviour
         InvalidPlacement,
         BuildingComplete,
         WoodSawing,
-        StoneMining
+        StoneMining,
+        Smelting
     }
 
     [Serializable]
@@ -252,14 +253,14 @@ public class AudioManager : MonoBehaviour
 
     private void HandleConstructionCompleted(ProductionBuilding building)
     {
-
-        if (dayNightCycle == null || !dayNightCycle.IsDay)
-            return;
-
         if (building == null)
             return;
 
         buildingsUnderConstruction.Remove(building);
+
+        if (dayNightCycle == null || !dayNightCycle.IsDay)
+            return;
+
         PlaySfx(SfxType.BuildingComplete);
         PlayBuildingAmbience(building);
     }
@@ -274,13 +275,21 @@ public class AudioManager : MonoBehaviour
         if (building == null || building.Data == null)
             return;
 
-        if (building.Data.ProducedResource == ResourceType.Wood)
+        Vector3 position = building.transform.position;
+
+        switch (building.Data.ProducedResource)
         {
-            PlaySpatialSfx(SfxType.WoodSawing, building.transform.position);
-        }
-        else
-        {
-            PlaySpatialSfx(SfxType.StoneMining, building.transform.position);
+            case ResourceType.Wood:
+                PlaySpatialSfx(SfxType.WoodSawing, position);
+                break;
+
+            case ResourceType.Stone:
+                PlaySpatialSfx(SfxType.StoneMining, position);
+                break;
+
+            case ResourceType.Metal:
+                PlaySpatialSfx(SfxType.Smelting, position);
+                break;
         }
     }
 
@@ -292,7 +301,9 @@ public class AudioManager : MonoBehaviour
 
             buildingsUnderConstruction.RemoveWhere(building => building == null);
 
-            if (buildingsUnderConstruction.Count > 0)
+            bool isDay = dayNightCycle != null && dayNightCycle.IsDay;
+
+            if (buildingsUnderConstruction.Count > 0 && isDay)
                 PlaySfx(SfxType.BuildingPlace);
         }
 
@@ -458,6 +469,18 @@ public class AudioManager : MonoBehaviour
             }
 
             wasDay = isDay;
+        }
+
+        if (!isDay)
+        {
+            if (soundSource != null)
+                soundSource.Stop();
+
+            foreach (AudioSource source in activeSpatialSfxSources)
+            {
+                if (source != null)
+                    source.Stop();
+            }
         }
     }
 }

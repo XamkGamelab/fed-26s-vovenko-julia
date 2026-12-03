@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 5a819e0da0ef897408e81b67a0451ba9
+guid: 9809a09d65d3fdf48911d3c98e5f2ee0
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -929213691529345022
-    second: Kultainen fantasiariippulukko_0
+      213: -2916324727628339384
+    second: "Koristeellinen poistu pelist\xE4 -painike_0"
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -102,13 +102,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Kultainen fantasiariippulukko_0
+      name: "Koristeellinen poistu pelist\xE4 -painike_0"
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 1254
-        height: 1254
+        width: 1956
+        height: 804
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -117,8 +117,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 208c6fb1215ca13f0800000000000000
-      internalID: -929213691529345022
+      spriteID: 84766009c122787d0800000000000000
+      internalID: -2916324727628339384
       vertices: []
       indices: 
       edges: []
