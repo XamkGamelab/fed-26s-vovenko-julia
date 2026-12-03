@@ -2486,7 +2486,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -501, y: -311}
+  m_AnchoredPosition: {x: -549, y: -364}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &410087039
@@ -9532,7 +9532,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "HOW TO PLAY\n\nWASD \u2014 Move cursor\nQ/E \u2014 Rotate camera\n1 \u2014 Select Woodcutter\n2 \u2014 Select Quarry\n3 \u2014 Select Smelter\nLeft Mouse \u2014 Place building\nRight Mouse \u2014 Cancel selection\nSpace \u2014 Pause/resume"
+  m_text: "HOW TO PLAY\n\nWASD \u2014 Move cursor\nQ/E \u2014 Rotate camera\n1 \u2014 Select Woodcutter\n2 \u2014 Select Quarry\n3 \u2014 Select Smelter\nLeft Mouse \u2013 Place selected building\nEsc/Right Mouse \u2013 Cancel building selection\nTo upgrade, cancel building selection, move the cursor over a completed building with a green arrow, then left-click. "
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: fa285bcc4d29ded4193fb1cb4d8bf423, type: 2}
   m_sharedMaterial: {fileID: -7609013913764231584, guid: fa285bcc4d29ded4193fb1cb4d8bf423, type: 2}
@@ -9598,7 +9598,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: -371.44208, w: 0}
+  m_margin: {x: 0, y: 0, z: -530.39, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0

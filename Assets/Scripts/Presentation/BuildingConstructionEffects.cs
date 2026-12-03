@@ -80,7 +80,7 @@ public class BuildingConstructionEffects : MonoBehaviour
         activeConstructionEffect = Instantiate(
             constructionEffectPrefab,
             transform.position + effectOffset,
-            Quaternion.identity,
+            constructionEffectPrefab.transform.rotation,
             transform
         );
 
@@ -109,7 +109,7 @@ public class BuildingConstructionEffects : MonoBehaviour
         ParticleSystem effect = Instantiate(
             effectPrefab,
             transform.position + effectOffset,
-            Quaternion.identity
+            effectPrefab.transform.rotation
         );
 
         effect.Play();

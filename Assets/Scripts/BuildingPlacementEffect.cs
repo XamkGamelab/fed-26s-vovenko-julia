@@ -29,10 +29,10 @@ public class BuildingPlacementEffect : MonoBehaviour
             return;
 
         ParticleSystem effect = Instantiate(
-            placementEffectPrefab,
-            transform.position + effectOffset,
-            Quaternion.identity
-        );
+          placementEffectPrefab,
+          transform.position + effectOffset,
+          placementEffectPrefab.transform.rotation
+      );
 
         effect.Play();
 

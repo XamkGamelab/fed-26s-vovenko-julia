@@ -114,38 +114,42 @@ public class ManagementCursor : MonoBehaviour
 
     private void HandleBuildingSelection()
     {
-        if (Keyboard.current == null)
-            return;
+        Keyboard keyboard = Keyboard.current;
 
-        if (Keyboard.current.digit1Key.wasPressedThisFrame)
+        if (keyboard != null)
         {
-            SelectBuilding(woodcutterData);
-            Debug.Log("Selected Woodcutter");
+            if (keyboard.digit1Key.wasPressedThisFrame)
+            {
+                SelectBuilding(woodcutterData);
+                Debug.Log("Selected Woodcutter");
+            }
+
+            if (keyboard.digit2Key.wasPressedThisFrame)
+            {
+                SelectBuilding(quarryData);
+                Debug.Log("Selected Quarry");
+            }
+
+            if (keyboard.digit3Key.wasPressedThisFrame)
+            {
+                SelectBuilding(smelterData);
+                Debug.Log("Selected Smelter");
+            }
         }
 
-        if (Keyboard.current.digit2Key.wasPressedThisFrame)
-        {
-            SelectBuilding(quarryData);
-            Debug.Log("Selected Quarry");
-        }
+        bool escapePressed =
+            keyboard != null && keyboard.escapeKey.wasPressedThisFrame;
 
-        if (Keyboard.current.digit3Key.wasPressedThisFrame)
-        {
-            SelectBuilding(smelterData);
-            Debug.Log("Selected Smelter");
-        }
+        Mouse mouse = Mouse.current;
+        bool rightClickPressed =
+            mouse != null && mouse.rightButton.wasPressedThisFrame;
 
-        if (Keyboard.current != null &&
-            Keyboard.current.escapeKey.wasPressedThisFrame &&
+        if ((escapePressed || rightClickPressed) &&
             gameManager != null &&
-            gameManager.CurrentState == GameState.Gameplay &&
-            selectedBuilding != null)
-                {
-                    SelectBuilding(null);
-                    GameEventSystem.PlayerMessage(
-                        "Building mode cancelled. Select a built building to upgrade it."
-                    );
-                }
+            gameManager.CurrentState == GameState.Gameplay)
+        {
+            CancelBuildingMode();
+        }
     }
 
 
@@ -169,25 +173,50 @@ public class ManagementCursor : MonoBehaviour
             Mathf.RoundToInt(transform.position.z)
         );
 
-        if (selectedBuilding == null)
+       
+        if (selectedBuilding != null)
         {
-            ProductionBuilding building =
-                simulationManager.GetProductionBuildingAt(gridPosition);
-
-            if (building == null)
-            {
-                GameEventSystem.PlayerMessage(
-                    "No building here. Select a building to place or inspect."
-                );
-                return;
-            }
-
-            GameEventSystem.ProductionBuildingSelected(building);
-            GameEventSystem.PlayerMessage($"{building.Data.Type} selected.");
+            simulationManager.TryPlaceBuilding(selectedBuilding, gridPosition);
             return;
         }
 
-        simulationManager.TryPlaceBuilding(selectedBuilding, gridPosition);
+    
+        ProductionBuilding building =
+            simulationManager.GetProductionBuildingAt(gridPosition);
+
+        if (building == null)
+        {
+            GameEventSystem.PlayerMessage("No building here.");
+            return;
+        }
+
+        GameEventSystem.ProductionBuildingSelected(building);
+
+        if (building.IsUnderConstruction)
+        {
+            GameEventSystem.PlayerMessage("This building is still under construction.");
+            return;
+        }
+
+        if (building.UpgradeLevel >= building.Data.MaxUpgradeLevel)
+        {
+            GameEventSystem.PlayerMessage("This building is fully upgraded.");
+            return;
+        }
+
+        int cost = building.GetNextUpgradeCost();
+
+        if (building.TryUpgrade(simulationManager.Resources))
+        {
+            GameEventSystem.ProductionBuildingSelected(building);
+            GameEventSystem.PlayerMessage(
+                $"{building.Data.Type} upgraded to level {building.UpgradeLevel}."
+            );
+        }
+        else
+        {
+            GameEventSystem.PlayerMessage($"You need {cost} Metal to upgrade.");
+        }
     }
 
 
@@ -198,19 +227,26 @@ public class ManagementCursor : MonoBehaviour
 
         if (gameManager.CurrentState == GameState.Gameplay)
         {
-            if (selectedBuilding != null)
-            {
-                SelectBuilding(null);
-                GameEventSystem.PlayerMessage(
-                    "Building mode cancelled. Select a built building to upgrade it."
-                );
-            }
-
+            CancelBuildingMode();
             return;
         }
 
         if (gameManager.CurrentState == GameState.Paused)
             gameManager.ChangeState(GameState.MainMenu);
+    }
+
+    private void CancelBuildingMode()
+    {
+        if (selectedBuilding == null)
+            return;
+
+        SelectBuilding(null);
+
+        GameEventSystem.PlayerMessage(
+            "Building mode cancelled. Select a built building to upgrade it."
+        );
+
+        Debug.Log("Building mode cancelled");
     }
 
     private void OnToggleTime(InputAction.CallbackContext context)

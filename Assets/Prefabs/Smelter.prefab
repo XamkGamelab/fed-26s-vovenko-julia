@@ -10,6 +10,10 @@ GameObject:
   m_Component:
   - component: {fileID: 1759701388141119747}
   - component: {fileID: 3567595141859875544}
+  - component: {fileID: 9152658545472777611}
+  - component: {fileID: 4524369367842602999}
+  - component: {fileID: -1263035746700653460}
+  - component: {fileID: -4355201264598547567}
   m_Layer: 0
   m_Name: Smelter
   m_TagString: Untagged
@@ -48,6 +52,64 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ProductionBuilding
   buildingData: {fileID: 11400000, guid: 88e680fbc141abc429cae5634f87bd10, type: 2}
   upgradeIndicator: {fileID: 8734431509345552191}
+--- !u!114 &9152658545472777611
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8567139837809766967}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5e6d7279bb952b645bb342688234359e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BuildingConstructionEffects
+  constructionEffectPrefab: {fileID: 3474569597791643920, guid: cb7e440092698d544b34a28af1dc103e, type: 3}
+  completionEffectPrefab: {fileID: 6979850075172955878, guid: fb170d8860c8392478a1427fd9e01838, type: 3}
+  effectOffset: {x: 0, y: -0.45, z: 0}
+--- !u!114 &4524369367842602999
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8567139837809766967}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 94f4da81611feaf439cf0469076f907f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BuildingConstructionVisual
+  visualRoot: {fileID: 7545771896192095011}
+  riseHeight: 5
+--- !u!114 &-1263035746700653460
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8567139837809766967}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a06b2e790c4fcbe49bd6e3a87eeff8e3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BuildingPlacementEffect
+  placementEffectPrefab: {fileID: 4498351196948309674, guid: 29d1451d7bb2bc7448d88705659f2f42, type: 3}
+  effectOffset: {x: 0, y: -0.45, z: 0}
+--- !u!114 &-4355201264598547567
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8567139837809766967}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5e6d7279bb952b645bb342688234359e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BuildingConstructionEffects
+  constructionEffectPrefab: {fileID: 3474569597791643920, guid: cb7e440092698d544b34a28af1dc103e, type: 3}
+  completionEffectPrefab: {fileID: 6979850075172955878, guid: fb170d8860c8392478a1427fd9e01838, type: 3}
+  effectOffset: {x: 0, y: -0.45, z: 0}
 --- !u!1 &8734431509345552191
 GameObject:
   m_ObjectHideFlags: 0
@@ -58,6 +120,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1600242403694484318}
   - component: {fileID: 2045232749162859046}
+  - component: {fileID: 1789673957773650029}
   m_Layer: 0
   m_Name: UpgradeIndicator
   m_TagString: Untagged
@@ -140,6 +203,18 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!114 &1789673957773650029
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8734431509345552191}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4c4810fb02f276d40a3c95f768cb3a1a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UpgradeIndicatorBillboard
 --- !u!1001 &8015649713247925448
 PrefabInstance:
   m_ObjectHideFlags: 0
