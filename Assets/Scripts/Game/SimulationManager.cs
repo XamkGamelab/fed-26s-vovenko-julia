@@ -39,6 +39,7 @@ public class SimulationManager : MonoBehaviour, IJsonSaveable
     [Header("Building Placement")]
     [SerializeField, Min(0f)] private float woodcutterTreeRange = 4f;
 
+
     public PlayerResources Resources => playerResources;
     public BuildingGrid Grid => buildingGrid;
 
@@ -419,4 +420,5 @@ public class SimulationManager : MonoBehaviour, IJsonSaveable
 
         return null;
     }
+
 }
